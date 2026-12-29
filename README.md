@@ -1,6 +1,14 @@
-# 🤖 RAG Document Question Answering
+# RAG Document Question Answering
 
 Ask questions about your PDF documents and get answers based on their content. The project has two parts: an **evaluation notebook** to compare settings, and a **Streamlit app** to use the system.
+
+## Architecture
+
+```text
+Indexing:   PDF -> chunks -> embeddings -> vector store (Chroma or Pinecone)
+                                                 |
+Answering:  question -> retrieve 5 chunks -> local LLM (Ollama) -> answer + sources
+```
 
 ## Features
 
@@ -12,10 +20,12 @@ Ask questions about your PDF documents and get answers based on their content. T
 
 ## How it works
 
-1. PDFs are split into chunks of 400 characters (overlap 16).
-2. Each chunk is turned into a vector with `thenlper/gte-small`.
-3. The 5 chunks closest to your question are retrieved.
-4. The model answers using those chunks as context.
+| Step | Choice |
+|---|---|
+| Chunking | 400 characters, overlap 16 |
+| Embeddings | `thenlper/gte-small` |
+| Retrieval | 5 closest chunks |
+| Generation | Local model through Ollama, using the chunks as context |
 
 ## Embedding comparison
 
